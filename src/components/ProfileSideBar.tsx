@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
-import test from "../assets/1.png";
 const ProfileSideBar = () => {
   return (
-    <div className="flex">
+    <div className="flex w-48">
       <div className="uppercase">
         <div>created</div>
         <div>owned</div>
