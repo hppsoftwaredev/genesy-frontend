@@ -33,23 +33,27 @@ const SignUp = () => {
           <div>
             <div>
               <input type="radio" name="feed" checked id="chronological" />
-              <label htmlFor="chronological">Chronological</label>
+              <label htmlFor="chronological" className="pl-1">
+                Chronological
+              </label>
             </div>
             <div>
               <input type="radio" name="feed" id="curated" />
-              <label htmlFor="curated">Curated</label>
+              <label htmlFor="curated" className="pl-1">
+                Curated
+              </label>
             </div>
           </div>
         </div>
         <div className="flex gap-12  py-4">
           <div>
-            <div>PROFILE IMAGE</div>
+            <div className="pb-2">PROFILE IMAGE</div>
             <div className="border border-black w-10 h-10 flex justify-center items-center text-xl">
               <BsImage />
             </div>
           </div>
           <div>
-            <div>TWITTER ACCOUNT</div>
+            <div className="pb-2">TWITTER ACCOUNT</div>
             <div className="border border-black w-10 h-10 flex justify-center items-center text-xl">
               <FiTwitter />
             </div>
