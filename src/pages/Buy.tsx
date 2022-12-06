@@ -9,8 +9,6 @@ const Asset = () => {
   const { buyForSale } = useTezosCollectStore();
   const [domain, setDomain] = useState<any>(undefined);
   const onBuyForSale = async () => {
-    console.log("hello");
-
     // await buyForSale(domain?.tokenId || -1, domain?.price || 0);
     await buyForSale(2, 12);
   };
