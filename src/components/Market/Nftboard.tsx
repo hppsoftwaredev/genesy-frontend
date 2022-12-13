@@ -5,23 +5,15 @@ import { I_NFT } from "../../utils/interface";
 import CollectCard from "./CollectCard";
 import { useTezosCollectStore } from "../../store";
 import LinkWithSearchParams from "../LinkWithSearchParams";
-const Nftboard = () => {
+const Nftboard = ({ items }: any) => {
   const { findProfileById } = useTezosCollectStore();
   const [nftItems, setNftItems] = useState<I_NFT[]>([]);
   const [orderBy] = useState(0);
-  useEffect(() => {
-    const loadItems = async () => {
-      const { data: _nftItems }: { data: I_NFT[] } = await axios.get(
-        `${API_ENDPOINT}/nfts/primary/${orderBy}`
-      );
-      setNftItems(_nftItems);
-    };
-    loadItems();
-  }, [orderBy]);
+
   return (
     <div>
       <div className="grid grid-cols-4 gap-8">
-        {nftItems?.slice(0, 8)?.map((item, index) => (
+        {items?.slice(0, 8)?.map((item: any, index: number) => (
           <div key={index}>
             <LinkWithSearchParams
               to={{
