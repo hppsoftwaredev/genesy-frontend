@@ -19,7 +19,7 @@ function App() {
   useEffect(() => {
     initializeContracts();
     fetchProfiles();
-  }, []);
+  }, [fetchProfiles, initializeContracts]);
 
   return (
     <div className={`${theme}`}>

@@ -13,6 +13,8 @@ interface propsType {
 }
 
 const SortBoard = (props: propsType) => {
+  const { activeAddress } = useTezosCollectStore();
+
   return (
     <div className="absolute top-8 bg-white  w-32 right-0 menu-shadow ">
       <div
@@ -26,25 +28,27 @@ const SortBoard = (props: propsType) => {
       >
         Chronogical
       </div>
-      <div
-        className={`${
-          props.orderBy === 1 ? "bg-gray-200" : ""
-        } px-4 py-2 hover:bg-gray-300`}
-        onClick={() => {
-          props.setOrderBy(1);
-          props.setIsControl(false);
-        }}
-      >
-        Curated
-      </div>
+      {activeAddress && (
+        <div
+          className={`${
+            props.orderBy === 1 ? "bg-gray-200" : ""
+          } px-4 py-2 hover:bg-gray-300`}
+          onClick={() => {
+            props.setOrderBy(1);
+            props.setIsControl(false);
+          }}
+        >
+          Curated
+        </div>
+      )}
     </div>
   );
 };
 
 const PrimaryFeed = () => {
   const ref = useRef<HTMLDivElement>(null);
-
-  const { findProfileById, profile, profileReady } = useTezosCollectStore();
+  const { findProfileById, profile, profileReady, activeAddress } =
+    useTezosCollectStore();
   useEffect(() => {
     function handleClickOutside(event: any) {
       if (ref.current && !ref.current.contains(event.target)) {
@@ -62,8 +66,10 @@ const PrimaryFeed = () => {
   useEffect(() => {
     const fetchItem = async () => {
       const { data: _nftItems }: { data: I_NFT[] } = await axios.get(
-        `${API_ENDPOINT}/nfts/primary/${orderBy}/0/5`
+        `${API_ENDPOINT}/nfts/primary/${orderBy}/0/5?address=${activeAddress}`
       );
+
+      console.log("_nftItems", _nftItems);
       setNftItems(_nftItems);
       setCurrentPage(0);
       if (_nftItems.length === 0) {
@@ -73,16 +79,16 @@ const PrimaryFeed = () => {
       }
     };
     if (profileReady) {
-      console.log("profileReady", profileReady);
       fetchItem();
     }
   }, [orderBy, profileReady]);
   const fetchMoreData = async () => {
     if (profileReady) {
-      console.log("profileReady", profileReady);
       setCurrentPage(currentPage! + 1);
       const { data: _nftItems }: { data: I_NFT[] } = await axios.get(
-        `${API_ENDPOINT}/nfts/primary/${orderBy}/${currentPage! + 1}/5`
+        `${API_ENDPOINT}/nfts/primary/${orderBy}/${
+          currentPage! + 1
+        }/5?address=${activeAddress}`
       );
       if (_nftItems.length === 0) {
         setHasMoreItems(false);
@@ -101,7 +107,6 @@ const PrimaryFeed = () => {
           className="hover:cursor-pointer"
           onClick={() => {
             setIsControl(!isControl);
-            console.log("profile", profile);
           }}
         >
           <FaSort />

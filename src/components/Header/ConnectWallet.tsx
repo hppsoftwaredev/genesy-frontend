@@ -42,7 +42,6 @@ const ConnectWallet = () => {
     );
     try {
       let res = await fetchProfile(_activeAddress);
-      console.log("res", res);
       if (res?.wallet) {
         if (res?.artist) {
           navigate(`/profile/${_activeAddress}/created`);

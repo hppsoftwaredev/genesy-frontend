@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import ProfileTabs from "../components/ProfileTabs/ProfileTabs";
 import LinkWithSearchParams from "../components/LinkWithSearchParams";
-import { BsTwitter, BsBookmark, BsBookmarkFill } from "react-icons/bs";
+import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import { I_PROFILE } from "../utils/interface";
 import { useTezosCollectStore } from "../store";
 import Skeleton from "react-loading-skeleton";
@@ -16,8 +16,7 @@ const Profile = () => {
   const { address } = useParams();
   const [loading, setLoading] = useState<boolean>(false);
   const [guest, setGuest] = useState<boolean>(true);
-  const { fetchProfile, activeAddress, toggleBookmark } =
-    useTezosCollectStore();
+  const { fetchProfile, toggleBookmark } = useTezosCollectStore();
   const _activeAddress = JSON.parse(
     localStorage.getItem("activeAddress") || '{"address": ""}'
   );
