@@ -72,7 +72,7 @@ export const NFT_CONTRACT_ADDRESS = NFT_ADDRESSES[TEZOS_COLLECT_NETWORK.type];
 export const API_ENDPOINT =
   process.env.NODE_ENV === "development"
     ? "http://localhost"
-    : "https://api.genesy.xyz";
+    : "https://api.somethingrare.xyz";
 
 // export const API_ENDPOINT = "https://api.genesy.xyz";
 export const IMAGE_CDN = "https://genesy.xyz/cdn-cgi/image";
