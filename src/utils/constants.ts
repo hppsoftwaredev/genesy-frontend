@@ -75,4 +75,4 @@ export const API_ENDPOINT =
     : "https://api.somethingrare.xyz";
 
 // export const API_ENDPOINT = "https://api.genesy.xyz";
-export const IMAGE_CDN = "https://genesy.xyz/cdn-cgi/image";
+export const IMAGE_CDN = "https://somethingrare.xyz/cdn-cgi/image";
