@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { FiTwitter } from "react-icons/fi";
 import LinkWithSearchParams from "../LinkWithSearchParams";
+import { SvgFooter } from "../../assets";
 const Footer = () => {
   return (
     <div className=" bg-black">
@@ -11,9 +12,7 @@ const Footer = () => {
               pathname: "/",
             }}
           >
-            <div className="text-xl border-r-8 border-white pr-4 w-24">
-              GENESY
-            </div>
+            <SvgFooter className="w-[200px] h-[100px] text-white" />
           </LinkWithSearchParams>
           <div className="text-sm">
             <LinkWithSearchParams
@@ -21,7 +20,7 @@ const Footer = () => {
                 pathname: "/faq",
               }}
             >
-              &#169;{new Date().getFullYear()} Genesys Terms and conditions
+              Terms and conditions
             </LinkWithSearchParams>
           </div>
         </div>
@@ -34,12 +33,12 @@ const Footer = () => {
             >
               FAQ
             </LinkWithSearchParams>
-            <a href="mailto: US@GENESY.XYZ">US@GENESY.XYZ</a>
+            <a href="mailto: US@GENESY.XYZ">GM@somethingrare.xyz</a>
           </div>
           <div className="flex flex-col gap-4">
             <div>FOLLOW US</div>
             <a
-              href="https://twitter.com/Genesyxyz"
+              href="https://twitter.com/somethingrare"
               target="_blank"
               rel="noopener noreferrer"
               className="flex justify-end"

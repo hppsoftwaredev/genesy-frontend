@@ -38,11 +38,6 @@ const Profile = () => {
     [address]
   );
   const toggleMark = async (wallet: string, friend: string) => {
-    setIsBookmark(!isBookmark);
-    // const indexOf = profile.friends.indexOf(friend);
-    // if (indexOf >= 0) profile.friends.splice(indexOf, 1);
-    // else profile.friends.push(friend);
-
     await toggleBookmark(wallet, friend);
   };
   useEffect(() => {
@@ -57,11 +52,11 @@ const Profile = () => {
     const fetchBookmark = async () => {
       let walletData = await fetchProfile(_activeAddress?.address!);
       setWallet(walletData);
-      if (walletData?.friends?.includes(address!)) {
-        setIsBookmark(true);
-      } else {
-        setIsBookmark(false);
-      }
+      // if (walletData?.friends?.includes(address!)) {
+      //   setIsBookmark(true);
+      // } else {
+      //   setIsBookmark(false);
+      // }
     };
     fetchBookmark();
   }, [isBookmark]);
@@ -70,7 +65,6 @@ const Profile = () => {
     const fetchUser = async () => {
       setLoading(true);
       let user = await fetchProfile(address!);
-      console.log("user", user);
       let walletData = await fetchProfile(_activeAddress?.address!);
       setProfile(user);
       setWallet(walletData);
@@ -85,11 +79,11 @@ const Profile = () => {
       } else {
         setTabLength(2);
       }
-      if (walletData?.friends?.includes(address!)) {
-        setIsBookmark(true);
-      } else {
-        setIsBookmark(false);
-      }
+      // if (walletData?.friends?.includes(address!)) {
+      //   setIsBookmark(true);
+      // } else {
+      //   setIsBookmark(false);
+      // }
       setLoading(false);
     };
     fetchUser();
@@ -126,26 +120,29 @@ const Profile = () => {
     <div className="max-w-[1024px] mx-auto py-24 sm:px-8 lg:px-0">
       <div className="flex justify-between">
         <div className="mb-6">
-          <div className="text-2xl font-bold">{profile?.username}</div>
-          <div className="pt-2">{profile?.description}</div>
+          <div className="text-[40px] font-semibold">{profile?.username}</div>
+          <div className="pt-2 text-[18]">{profile?.description}</div>
           <a
             href={profile?.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            className="cursor-pointer underline"
+            className="cursor-pointer   text-[18] underline"
           >
             {profile?.twitter}
           </a>
         </div>
         {_activeAddress?.address !== address && (
           <div
-            onClick={() => toggleMark(_activeAddress?.address!, address!)}
-            className=" w-10 h-10 rounded-full hover:bg-gray-100 flex justify-center items-center"
+            onClick={() => {
+              setIsBookmark(!isBookmark);
+              toggleMark(_activeAddress?.address!, address!);
+            }}
+            className=" w-10 h-10 rounded-full hover:bg-gray-100 flex justify-end items-center"
           >
             {isBookmark ? (
-              <BsBookmarkFill className="font-bold" />
+              <BsBookmarkFill className="font-bold text-xl" />
             ) : (
-              <BsBookmark className="font-bold" />
+              <BsBookmark className="font-bold text-xl" />
             )}
           </div>
         )}
@@ -182,7 +179,7 @@ const Profile = () => {
             <LinkWithSearchParams
               key={index}
               className={({ isActive }: { isActive: boolean }) =>
-                `flex flex-col font-medium ${
+                `flex flex-col text-[12px] font-medium ${
                   isActive ? "active-dot" : "text-gray-700"
                 }`
               }

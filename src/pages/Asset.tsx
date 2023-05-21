@@ -12,7 +12,6 @@ import {
   NFT_CONTRACT_ADDRESS,
 } from "../utils/constants";
 import axios from "axios";
-// import { getTezosPrice } from "../utils/price";
 import spinner from "../assets/spinner.svg";
 import LinkWithSearchParams from "../components/LinkWithSearchParams";
 const PeersBoard = ({ peers }: any) => {
@@ -277,11 +276,11 @@ const Asset = () => {
           className="w-1/2"
         />
         <div className="w-1/2 flex flex-col gap-4 justify-between">
-          <div className="text-3xl font-normal">{nftItem.name}</div>
+          <div className="text-[35px] font-semibold">{nftItem.name}</div>
           <div>
             <div className="flex gap-2">
               <div className="border-b-2 border-black w-5"></div>
-              <div>CREATED BY</div>
+              <div className="font-normal text-[12px]">CREATED BY</div>
             </div>
             <div className="flex gap-2 items-center my-4">
               <img
@@ -294,7 +293,7 @@ const Asset = () => {
                   to={{
                     pathname: `/profile/${nftItem?.artistObj?.wallet}`,
                   }}
-                  className="text-xl"
+                  className="text-[22px] font-semibold"
                 >
                   {nftItem.artistObj?.username}
                 </LinkWithSearchParams>
@@ -303,7 +302,9 @@ const Asset = () => {
           </div>
           {peers?.length! > 0 && (
             <div className="relative">
-              <div>Collector's Circle</div>
+              <div className="font-normal text-[12px]">
+                Collected by following friends
+              </div>
               <div className="flex gap-2  my-4 items-center  hover:cursor-pointer">
                 {peers?.slice(0, 3)?.map((item: any, index: any) => (
                   <div key={index}>
@@ -335,7 +336,7 @@ const Asset = () => {
           <div>
             <div className="flex gap-2">
               <div className="border-b-2 border-black w-5"></div>
-              <div>COLLECTED BY</div>
+              <div className="font-normal text-[12px]">OWNED BY</div>
             </div>
             <div className="flex gap-2 items-center  my-4">
               <img
@@ -348,7 +349,7 @@ const Asset = () => {
                   to={{
                     pathname: `/profile/${nftItem?.ownerObj?.wallet}`,
                   }}
-                  className="text-xl"
+                  className="text-[22px] font-semibold"
                 >
                   {nftItem.ownerObj?.username}
                 </LinkWithSearchParams>
@@ -379,7 +380,7 @@ const Asset = () => {
                     </div> */}
                   </div>
                   <button
-                    className="w-48 bg-black text-white py-2 hover:bg-gray-500"
+                    className="w-48 bg-black text-white py-2 hover:bg-gray-500 font-normal text-[12px]"
                     onClick={() => onListForSale()}
                     disabled={marketState}
                   >
@@ -404,11 +405,11 @@ const Asset = () => {
                   <div>
                     <div className="flex gap-2">
                       <div className="border-b-2 border-black w-5"></div>
-                      <div>PRICE</div>
+                      <div className="font-normal text-[12px]">PRICE</div>
                     </div>
                     <div className="flex gap-2 items-center  my-4">
                       <div className="">
-                        <span className="text-2xl font-bold">
+                        <span className="text-[22px] font-semibold">
                           {nftItem.price} XTZ
                         </span>
                         {/* USD {String(price).slice(0, 5)} */}
@@ -416,7 +417,7 @@ const Asset = () => {
                     </div>
                   </div>
                   <button
-                    className="w-48 bg-black text-white py-2 hover:bg-gray-500"
+                    className="w-48 bg-black text-white py-2 hover:bg-gray-500 font-normal text-[12px]"
                     onClick={() => onCancelForSale()}
                     disabled={marketState}
                   >
@@ -443,7 +444,7 @@ const Asset = () => {
               <div>
                 <div className="flex gap-2">
                   <div className="border-b-2 border-black w-5"></div>
-                  <div>PRICE</div>
+                  <div className="text-[12px] font-normal">PRICE</div>
                 </div>
 
                 <div className="flex gap-2 items-center  my-4">
@@ -456,7 +457,7 @@ const Asset = () => {
                 </div>
               </div>
               <button
-                className="w-32 bg-black text-white py-2 hover:bg-gray-500"
+                className="w-32 bg-black text-white py-2 hover:bg-gray-500 font-normal text-[12px]"
                 onClick={() => onBuyForSale()}
               >
                 BUY NOW
@@ -468,14 +469,16 @@ const Asset = () => {
       <div>
         <div className="flex gap-2 text-2xl font-normal py-8">
           <div className="border-b-2 border-black w-5"></div>
-          <div>Description</div>
+          <div className="text-[35px] font-semibold">Description</div>
         </div>
-        <div className="py-4">{nftItem.description}</div>
-        <div className="flex gap-4 py-2">
+        <div className="py-4 text-[14px] font-normal">
+          {nftItem.description}
+        </div>
+        <div className="flex gap-4 py-2 text-[12px] font-normal">
           <div>ROYALTIES</div>
           <div>{nftItem?.royalty}%</div>
         </div>
-        <div className="flex gap-4 py-2">
+        <div className="flex gap-4 py-2 text-[12px] font-normal">
           <div>ADDRESS</div>
           <div>{NFT_CONTRACT_ADDRESS}</div>
         </div>
@@ -505,9 +508,9 @@ const Asset = () => {
       <div>
         <div className="flex gap-2 text-2xl font-normal py-8">
           <div className="border-b-2 border-black w-5"></div>
-          <div>History</div>
+          <div className="text-[35px] font-semibold">History</div>
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 text-[12px]">
           {logs?.map((item, index) => (
             <div key={index} className="flex gap-8">
               <div>{dateFormat(item?.timestamp)}</div>

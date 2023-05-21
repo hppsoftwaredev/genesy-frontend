@@ -15,17 +15,19 @@ const SeconddaryFeed = () => {
   return (
     <div className="">
       <div className="">
-        <div className="text-2xl font-bold py-8">__ Recent sales</div>
+        <div className="text-[35px] font-semibold py-8">__ Recent sales</div>
         <Nftboard items={nftItems?.recentSales!} />
       </div>
 
       <div className="">
-        <div className="text-2xl font-bold py-8">__ Top prices (7days)</div>
+        <div className="text-[35px] font-semibold py-8">
+          __ Top prices (7days)
+        </div>
         <Nftboard items={nftItems?.topPrice!} />
       </div>
 
       <div className="">
-        <div className="text-2xl font-bold py-8">__ Best artists</div>
+        <div className="text-[35px] font-semibold py-8">__ Best artists</div>
         <Artistboard items={nftItems?.bestArtists!} />
       </div>
     </div>

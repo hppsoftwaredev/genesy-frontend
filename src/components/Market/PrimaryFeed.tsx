@@ -16,7 +16,7 @@ const SortBoard = (props: propsType) => {
   const { activeAddress } = useTezosCollectStore();
 
   return (
-    <div className="absolute top-8 bg-white  w-32 right-0 menu-shadow ">
+    <div className="absolute top-8 bg-white  w-36 right-0 menu-shadow ">
       <div
         className={`${
           props.orderBy === 0 ? "bg-gray-200" : ""
@@ -38,7 +38,7 @@ const SortBoard = (props: propsType) => {
             props.setIsControl(false);
           }}
         >
-          Curated
+          Under Radar
         </div>
       )}
     </div>
@@ -125,8 +125,8 @@ const PrimaryFeed = () => {
         hasMore={hasMoreItems}
         loader={<h4>Loading...</h4>}
       >
-        <div className="flex gap-36">
-          <div className="flex flex-col w-1/2 gap-10">
+        <div className="flex gap-[184px]">
+          <div className="flex flex-col w-1/2 gap-[184px]">
             {nftItems
               ?.filter((word, index) => index % 2 === 0)
               ?.map((item, index) => (
@@ -138,7 +138,7 @@ const PrimaryFeed = () => {
                 </div>
               ))}
           </div>
-          <div className="flex flex-col w-1/2 items-end mt-[25%] gap-10">
+          <div className="flex flex-col w-1/2 items-end mt-[25%] gap-[184px]">
             {nftItems
               ?.filter((word, index) => index % 2 === 1)
               ?.map((item, index) => (
