@@ -304,6 +304,8 @@ export const useTezosCollectStore = create<ITezosState>((set, get) => ({
     username: "",
     verified: false,
     volumeWeek: 0,
+    friends: [],
+    totalVolume: 0,
   },
   profileReady: false,
 
@@ -331,8 +333,18 @@ export const useTezosCollectStore = create<ITezosState>((set, get) => ({
   },
   bookmarkedNames: JSON.parse(localStorage.getItem("bookmarkedNames") || "[]"),
   toggleBookmark: async (_wallet: string, _friend: string) => {
+    let profile: I_PROFILE;
     const res = await axios.put(
       `${API_ENDPOINT}/profiles/toggleFriend/${_wallet}/${_friend}`
     );
+    profile = {
+      ...res.data,
+    };
+    if (profile.wallet === get().activeAddress) {
+      set((state: any) => ({
+        ...state,
+        profile,
+      }));
+    }
   },
 }));

@@ -9,23 +9,21 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { useParams } from "react-router-dom";
 
 const Profile = () => {
-  const [isBookmark, setIsBookmark] = useState<boolean>(false);
-  const [profile, setProfile] = useState<I_PROFILE | null>(null);
-  const [wallet, setWallet] = useState<I_PROFILE | null>(null);
-  const [tabLength, setTabLength] = useState<number>(0);
+  const { fetchProfile, toggleBookmark, profile } = useTezosCollectStore();
   const { address } = useParams();
+  const [isBookmark, setIsBookmark] = useState<boolean>(false);
+
+  console.log("isBookmark", profile?.friends?.includes(address!));
+  // const [profile, setProfile] = useState<I_PROFILE | null>(null);
+  // const [wallet, setWallet] = useState<I_PROFILE | null>(null);
+  const [tabLength, setTabLength] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
   const [guest, setGuest] = useState<boolean>(true);
-  const { fetchProfile, toggleBookmark } = useTezosCollectStore();
   const _activeAddress = JSON.parse(
     localStorage.getItem("activeAddress") || '{"address": ""}'
   );
   const TAB_LIST = useMemo(
     () => [
-      {
-        path: `/profile/${address}/dashboard`,
-        text: "DASHBOARD",
-      },
       {
         path: `/profile/${address}/created`,
         text: "CREATED",
@@ -47,47 +45,50 @@ const Profile = () => {
       setGuest(true);
     }
   }, []);
-
   useEffect(() => {
-    const fetchBookmark = async () => {
-      let walletData = await fetchProfile(_activeAddress?.address!);
-      setWallet(walletData);
-      // if (walletData?.friends?.includes(address!)) {
-      //   setIsBookmark(true);
-      // } else {
-      //   setIsBookmark(false);
-      // }
-    };
-    fetchBookmark();
-  }, [isBookmark]);
+    setIsBookmark(profile?.friends?.includes(address!) ? true : false);
+  });
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      setLoading(true);
-      let user = await fetchProfile(address!);
-      let walletData = await fetchProfile(_activeAddress?.address!);
-      setProfile(user);
-      setWallet(walletData);
-      if (user?.artist) {
-        setTabLength(1);
-        if (
-          _activeAddress?.address == "tz1VL5AfvZ3Cz6Bd2c2agcUQe7HKxje7ojNu" ||
-          _activeAddress?.address == "tz1MNjp6JCY68XqCkPU1quEwh67LCT3LkHwP"
-        ) {
-          setTabLength(0);
-        }
-      } else {
-        setTabLength(2);
-      }
-      // if (walletData?.friends?.includes(address!)) {
-      //   setIsBookmark(true);
-      // } else {
-      //   setIsBookmark(false);
-      // }
-      setLoading(false);
-    };
-    fetchUser();
-  }, [address]);
+  // useEffect(() => {
+  //   const fetchBookmark = async () => {
+  //     let walletData = await fetchProfile(_activeAddress?.address!);
+  //     setWallet(walletData);
+  //     // if (walletData?.friends?.includes(address!)) {
+  //     //   setIsBookmark(true);
+  //     // } else {
+  //     //   setIsBookmark(false);
+  //     // }
+  //   };
+  //   fetchBookmark();
+  // }, [isBookmark]);
+
+  // useEffect(() => {
+  //   const fetchUser = async () => {
+  //     setLoading(true);
+  //     let user = await fetchProfile(address!);
+  //     let walletData = await fetchProfile(_activeAddress?.address!);
+  //     setProfile(user);
+  //     setWallet(walletData);
+  //     if (user?.artist) {
+  //       setTabLength(1);
+  //       if (
+  //         _activeAddress?.address == "tz1VL5AfvZ3Cz6Bd2c2agcUQe7HKxje7ojNu" ||
+  //         _activeAddress?.address == "tz1MNjp6JCY68XqCkPU1quEwh67LCT3LkHwP"
+  //       ) {
+  //         setTabLength(0);
+  //       }
+  //     } else {
+  //       setTabLength(2);
+  //     }
+  //     // if (walletData?.friends?.includes(address!)) {
+  //     //   setIsBookmark(true);
+  //     // } else {
+  //     //   setIsBookmark(false);
+  //     // }
+  //     setLoading(false);
+  //   };
+  //   fetchUser();
+  // }, [address]);
 
   return loading ? (
     <div className="max-w-[1024px] mx-auto py-24 sm:px-8 lg:px-0">
@@ -134,15 +135,14 @@ const Profile = () => {
         {_activeAddress?.address !== address && (
           <div
             onClick={() => {
-              setIsBookmark(!isBookmark);
               toggleMark(_activeAddress?.address!, address!);
             }}
-            className=" w-10 h-10 rounded-full hover:bg-gray-100 flex justify-end items-center"
+            className=" w-10 h-10 rounded-full  flex justify-end items-center"
           >
             {isBookmark ? (
-              <BsBookmarkFill className="font-bold text-xl" />
+              <BsBookmarkFill className="font-bold text-xl hover:bg-gray-100" />
             ) : (
-              <BsBookmark className="font-bold text-xl" />
+              <BsBookmark className="font-bold text-xl hover:bg-gray-100" />
             )}
           </div>
         )}
