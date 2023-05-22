@@ -21,7 +21,7 @@ const CollectCard = ({ nft, profile }: ICollectProps) => {
             alt="avatar"
             className="w-6 h-6"
           />
-          <div className="font-semibold text-[22px]">{profile?.username}</div>
+          <div className="font-semibold text-[16px]">{profile?.username}</div>
         </div>
       </LinkWithSearchParams>
       <div className="flex text-sm w-full">

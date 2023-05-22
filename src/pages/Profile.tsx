@@ -14,7 +14,7 @@ const Profile = () => {
   const [isBookmark, setIsBookmark] = useState<boolean>(false);
 
   console.log("isBookmark", profile?.friends?.includes(address!));
-  // const [profile, setProfile] = useState<I_PROFILE | null>(null);
+  const [profileData, setProfileData] = useState<I_PROFILE | null>(null);
   // const [wallet, setWallet] = useState<I_PROFILE | null>(null);
   const [tabLength, setTabLength] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
@@ -47,6 +47,7 @@ const Profile = () => {
   }, []);
   useEffect(() => {
     setIsBookmark(profile?.friends?.includes(address!) ? true : false);
+    // setProfileData(profile);
   });
 
   // useEffect(() => {
@@ -62,33 +63,31 @@ const Profile = () => {
   //   fetchBookmark();
   // }, [isBookmark]);
 
-  // useEffect(() => {
-  //   const fetchUser = async () => {
-  //     setLoading(true);
-  //     let user = await fetchProfile(address!);
-  //     let walletData = await fetchProfile(_activeAddress?.address!);
-  //     setProfile(user);
-  //     setWallet(walletData);
-  //     if (user?.artist) {
-  //       setTabLength(1);
-  //       if (
-  //         _activeAddress?.address == "tz1VL5AfvZ3Cz6Bd2c2agcUQe7HKxje7ojNu" ||
-  //         _activeAddress?.address == "tz1MNjp6JCY68XqCkPU1quEwh67LCT3LkHwP"
-  //       ) {
-  //         setTabLength(0);
-  //       }
-  //     } else {
-  //       setTabLength(2);
-  //     }
-  //     // if (walletData?.friends?.includes(address!)) {
-  //     //   setIsBookmark(true);
-  //     // } else {
-  //     //   setIsBookmark(false);
-  //     // }
-  //     setLoading(false);
-  //   };
-  //   fetchUser();
-  // }, [address]);
+  useEffect(() => {
+    const fetchUser = async () => {
+      setLoading(true);
+      let user = await fetchProfile(address!);
+      setProfileData(user);
+      // if (user?.artist) {
+      //   setTabLength(1);
+      //   if (
+      //     _activeAddress?.address == "tz1VL5AfvZ3Cz6Bd2c2agcUQe7HKxje7ojNu" ||
+      //     _activeAddress?.address == "tz1MNjp6JCY68XqCkPU1quEwh67LCT3LkHwP"
+      //   ) {
+      //     setTabLength(0);
+      //   }
+      // } else {
+      //   setTabLength(2);
+      // }
+      // if (walletData?.friends?.includes(address!)) {
+      //   setIsBookmark(true);
+      // } else {
+      //   setIsBookmark(false);
+      // }
+      setLoading(false);
+    };
+    fetchUser();
+  }, [address]);
 
   return loading ? (
     <div className="max-w-[1024px] mx-auto py-24 sm:px-8 lg:px-0">
@@ -121,15 +120,19 @@ const Profile = () => {
     <div className="max-w-[1024px] mx-auto py-24 sm:px-8 lg:px-0">
       <div className="flex justify-between">
         <div className="mb-6">
-          <div className="text-[40px] font-semibold">{profile?.username}</div>
-          <div className="pt-2 text-[18]">{profile?.description}</div>
+          <div className="text-[40px] font-semibold">
+            {profileData?.username}
+          </div>
+          <div className="pt-2 text-[18px] pb-1">
+            {profileData?.description}
+          </div>
           <a
-            href={profile?.twitter}
+            href={profileData?.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            className="cursor-pointer   text-[18] underline"
+            className="cursor-pointer text-[14px] underline"
           >
-            {profile?.twitter}
+            {profileData?.twitter}
           </a>
         </div>
         {_activeAddress?.address !== address && (
@@ -149,8 +152,8 @@ const Profile = () => {
       </div>
       {guest && (
         <div className="flex gap-4 pb-8">
-          {profile?.artist ? (
-            <button className="bg-black text-white px-4 py-1 border border-black  hover:text-black hover:bg-white">
+          {profileData?.artist ? (
+            <button className="bg-black text-white px-4 py-1 border border-black  hover:text-black hover:bg-white text-[12px]">
               <LinkWithSearchParams
                 to={{
                   pathname: "/mint",
@@ -162,7 +165,7 @@ const Profile = () => {
           ) : (
             <></>
           )}
-          <button className="bg-black text-white px-4 py-1 border border-black  hover:text-black hover:bg-white">
+          <button className="bg-black text-white px-4 py-1 border border-black  hover:text-black hover:bg-white text-[12px]">
             <LinkWithSearchParams
               to={{
                 pathname: "/edit",

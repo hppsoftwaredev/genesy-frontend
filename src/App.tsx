@@ -12,6 +12,7 @@ import Mint from "./pages/Mint";
 import Faq from "./pages/Faq";
 import { useTheme } from "./context";
 import { useTezosCollectStore } from "./store";
+import Terms from "./pages/Terms";
 
 function App() {
   const { theme } = useTheme();
@@ -32,6 +33,7 @@ function App() {
           <Route path="/edit" element={<Edit />} />
           <Route path="/assets/:tokenId" element={<Asset />} />
           <Route path="/faq" element={<Faq />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/mint" element={<Mint />} />
           <Route path="/profile/:address/*" element={<Profile />} />
         </Routes>

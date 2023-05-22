@@ -5,26 +5,27 @@ import { SvgFooter } from "../../assets";
 const Footer = () => {
   return (
     <div className=" bg-black">
-      <div className=" text-white flex justify-between py-12 h-60 max-w-[1024px] mx-auto sm:px-8 lg:px-0">
+      <div className=" text-white flex justify-between py-12 h-60 max-w-[1024px] mx-auto sm:px-8 lg:px-0 text-[12px]">
         <div className="flex flex-col justify-between">
           <LinkWithSearchParams
             to={{
               pathname: "/",
             }}
+            className="-ml-[9px] -mt-[14px]"
           >
-            <SvgFooter className="w-[200px] h-[100px] text-white" />
+            <SvgFooter className="w-[200px] h-[100px] text-white " />
           </LinkWithSearchParams>
-          <div className="text-sm">
+          <div className="">
             <LinkWithSearchParams
               to={{
-                pathname: "/faq",
+                pathname: "/terms",
               }}
             >
               Terms and conditions
             </LinkWithSearchParams>
           </div>
         </div>
-        <div className="flex flex-col justify-between text-right text-sm">
+        <div className="flex flex-col justify-between text-right">
           <div className="flex flex-col gap-4">
             <LinkWithSearchParams
               to={{
@@ -38,7 +39,7 @@ const Footer = () => {
           <div className="flex flex-col gap-4">
             <div>FOLLOW US</div>
             <a
-              href="https://twitter.com/somethingrare"
+              href="https://twitter.com/_somethingrare"
               target="_blank"
               rel="noopener noreferrer"
               className="flex justify-end"

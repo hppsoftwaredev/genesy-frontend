@@ -36,16 +36,19 @@ const Created = () => {
   return (
     <div>
       <div className="flex justify-end py-2">
-        <div className="flex gap-2 items-center">
-          <label htmlFor="onlySale">On sale only</label>
-          <input
-            type="checkbox"
-            name="onlySale"
-            id="onlySale"
-            className="w-4 h-4"
-            checked={checked?.isSaled}
-            onChange={() => toggleSale()}
-          />
+        <div className="flex items-baseline gap-2">
+          <div>On sale only</div>
+          <div className="">
+            <label className="container">
+              <input
+                type="checkbox"
+                name="check"
+                checked={checked?.isSaled}
+                onChange={() => toggleSale()}
+              />
+              <span className="checkmark"></span>
+            </label>
+          </div>
         </div>
       </div>
       <div className="gap-24 grid grid-cols-3">
