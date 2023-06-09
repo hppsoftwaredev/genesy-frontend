@@ -1,7 +1,7 @@
 const Faq = () => {
   return (
     <div className="max-w-[1024px] mx-auto py-4 sm:px-8 lg:px-0">
-      <div className="text-3xl text-center py-4">Terms and Conditions</div>
+      <div className="text-[26px] text-center py-4">Terms and Conditions</div>
 
       <div>
         These terms and conditions ("Terms") govern the use of the NFT
@@ -9,8 +9,8 @@ const Faq = () => {
         to comply with these Terms:
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">1. Definitions</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">1. Definitions</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             "NFT" refers to a non-fungible token, a unique digital asset stored
             on a blockchain.
@@ -27,8 +27,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">2. User Responsibilities</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">2. User Responsibilities</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             Users are responsible for providing accurate and up-to-date
             information when using the Platform.
@@ -43,8 +43,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">3. NFT Listings and Transactions</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">3. NFT Listings and Transactions</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             Sellers may list NFTs for sale on the Platform, subject to any
             requirements or restrictions imposed by the Platform.
@@ -65,8 +65,10 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">4. Ownership and Intellectual Property</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">
+          4. Ownership and Intellectual Property
+        </div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             Ownership of an NFT is transferred from the Seller to the Buyer upon
             successful completion of a transaction.
@@ -82,8 +84,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">5. Platform Usage</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">5. Platform Usage</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             Users must not access the Platform using unauthorized methods or
             engage in any activities that may harm the Platform or its users.
@@ -98,8 +100,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">6. Privacy and Data Protection</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">6. Privacy and Data Protection</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             The Platform collects and stores user data in accordance with its
             privacy policy.
@@ -115,8 +117,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">7. Dispute Resolution</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">7. Dispute Resolution</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             Users agree to resolve any disputes arising from the use of the
             Platform through good faith negotiation and communication.
@@ -128,8 +130,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">8. Limitation of Liability</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">8. Limitation of Liability</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             The Platform is provided on an "as-is" basis, and the Platform owner
             and operators are not liable for any losses, damages, or other
@@ -142,8 +144,8 @@ const Faq = () => {
         </ul>
       </div>
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">9. Termination</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">9. Termination</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             The Platform reserves the right to terminate or suspend user
             accounts or access to the Platform for violations of these Terms or
@@ -153,8 +155,8 @@ const Faq = () => {
       </div>
 
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">10. Modifications to the Terms</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">10. Modifications to the Terms</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             The Platform may modify or update these Terms at any time. Users
             will be notified of any changes through the Platform.
@@ -163,8 +165,8 @@ const Faq = () => {
       </div>
 
       <div className="flex flex-col gap-4 py-4">
-        <div className="text-2xl">11. Governing Law and Jurisdiction</div>
-        <ul className="ml-8">
+        <div className="text-[20px]">11. Governing Law and Jurisdiction</div>
+        <ul className="ml-8 text-[13px]">
           <li className="list-disc">
             These Terms shall be governed by and interpreted in accordance with
             the laws of [Hong Kong].

@@ -15,14 +15,15 @@ const Footer = () => {
           >
             <SvgFooter className="w-[200px] h-[100px] text-white " />
           </LinkWithSearchParams>
+
           <div className="">
-            <LinkWithSearchParams
-              to={{
-                pathname: "/terms",
-              }}
+            <a
+              href="https://docs.google.com/forms/d/1OnkPdYiERITcu_95VaD-jAp-IDzHvGtEBcAeTusTDYM/edit"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Terms and conditions
-            </LinkWithSearchParams>
+              ARTISTS APPLICATION
+            </a>
           </div>
         </div>
         <div className="flex flex-col justify-between text-right">
@@ -34,8 +35,16 @@ const Footer = () => {
             >
               FAQ
             </LinkWithSearchParams>
-            <a href="mailto: US@GENESY.XYZ">GM@somethingrare.xyz</a>
+            <LinkWithSearchParams
+              to={{
+                pathname: "/terms",
+              }}
+            >
+              Terms and conditions
+            </LinkWithSearchParams>
+            <a href="mailto: GM@somethingrare.xyz">GM@somethingrare.xyz</a>
           </div>
+
           <div className="flex flex-col gap-4">
             <div>FOLLOW US</div>
             <a
